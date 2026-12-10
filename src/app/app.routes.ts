@@ -4,12 +4,14 @@ const routes: Routes = [
 	{
 		path: 'pokemons',
 		data: { breadcrumb: 'Pokemons' },
-		loadComponent: () => import('../app/pages/pokemons/pokemons.component').then((m) => m.PokemonsComponent),
+		loadComponent: () =>
+			import('../app/pages/pokemons/pokemons.component').then((m) => m.PokemonsComponent),
 	},
 	{
 		path: 'pokemons/:pokemon',
 		data: { breadcrumb: '' },
-		loadComponent: () => import('../app/pages/pokemon/pokemon.component').then((m) => m.PokemonComponent),
+		loadComponent: () =>
+			import('../app/pages/pokemon/pokemon.component').then((m) => m.PokemonComponent),
 	},
 	{
 		path: '',
@@ -19,4 +21,3 @@ const routes: Routes = [
 ];
 
 export { routes };
-

@@ -1,4 +1,3 @@
-
 import { Component } from '@angular/core';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterOutlet } from '@angular/router';
@@ -9,7 +8,7 @@ import { CommonModule } from '@angular/common';
 	selector: 'app-root',
 	imports: [RouterOutlet, BreadCrumbsComponent, MatToolbarModule, CommonModule],
 	templateUrl: './app.component.html',
-	styleUrls: [ './app.component.css' ]
+	styleUrls: ['./app.component.css'],
 })
 export class AppComponent {
 	title = 'angular-pokemon-pokedex';
