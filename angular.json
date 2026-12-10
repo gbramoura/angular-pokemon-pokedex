@@ -5,6 +5,7 @@
   "projects": {
     "angular-pokemon-pokedex": {
       "projectType": "application",
+      "buildTarget": "angular-pokemon-pokedex:build",
       "schematics": {
         "@schematics/angular:component": {
           "style": "scss"
@@ -49,9 +50,7 @@
               "outputHashing": "all"
             },
             "development": {
-              "buildOptimizer": false,
               "optimization": false,
-              "vendorChunk": true,
               "extractLicenses": false,
               "sourceMap": true,
               "namedChunks": true
@@ -61,20 +60,14 @@
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
+		  "defaultConfiguration": "development",
           "configurations": {
             "production": {
-              "browserTarget": "angular-pokemon-pokedex:build:production"
+              "buildTarget": "angular-pokemon-pokedex:build:production"
             },
             "development": {
-              "browserTarget": "angular-pokemon-pokedex:build:development"
+              "buildTarget": "angular-pokemon-pokedex:build:development"
             }
-          },
-          "defaultConfiguration": "development"
-        },
-        "extract-i18n": {
-          "builder": "@angular-devkit/build-angular:extract-i18n",
-          "options": {
-            "browserTarget": "angular-pokemon-pokedex:build"
           }
         }
       }
@@ -84,3 +77,4 @@
     "analytics": "4412b6a4-de13-4e1d-bfa6-5e72cc365c46"
   }
 }
+
