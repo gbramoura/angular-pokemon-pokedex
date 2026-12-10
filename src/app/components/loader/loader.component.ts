@@ -6,7 +6,8 @@ import { Component, Input, OnInit } from '@angular/core';
 	standalone: true,
 	selector: 'app-loader',
 	templateUrl: './loader.component.html',
-	imports: [ CommonModule, MatProgressSpinnerModule ]
+	styleUrls: ['./loader.component.css'],
+	imports: [CommonModule, MatProgressSpinnerModule],
 })
 export class LoaderComponent implements OnInit {
 	@Input() isLoading: boolean = false;

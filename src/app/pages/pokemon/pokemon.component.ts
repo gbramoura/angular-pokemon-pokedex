@@ -17,6 +17,7 @@ import { LoaderComponent } from '../../components/loader/loader.component';
 	standalone: true,
 	selector: 'app-pokemon',
 	templateUrl: './pokemon.component.html',
+	styleUrls: [ './pokemon.component.css' ],
 	imports: [
 		PokemonFormsCardComponent,
 		PokemonDetailsCardComponent,

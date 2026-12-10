@@ -5,7 +5,6 @@
   "projects": {
     "angular-pokemon-pokedex": {
       "projectType": "application",
-      "buildTarget": "angular-pokemon-pokedex:build",
       "schematics": {
         "@schematics/angular:component": {
           "style": "scss"

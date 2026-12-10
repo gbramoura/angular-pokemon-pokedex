@@ -24,6 +24,7 @@ import { LoaderComponent } from '../../components/loader/loader.component';
 	standalone: true,
 	selector: 'app-pokemons',
 	templateUrl: './pokemons.component.html',
+	styleUrls: [ './pokemons.component.css' ],
 	imports: [
 		CommonModule,
 		MatFormFieldModule,

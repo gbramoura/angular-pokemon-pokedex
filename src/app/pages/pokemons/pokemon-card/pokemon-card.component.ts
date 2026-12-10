@@ -11,6 +11,7 @@ import { CapitalizeAlTextPipe } from '../../../pipes';
 	standalone: true,
 	selector: 'app-pokemon-card',
 	templateUrl: './pokemon-card.component.html',
+	styleUrls: [ './pokemon-card.component.css' ],
 	imports: [ MatCardModule, CommonModule, RouterModule, CapitalizeAlTextPipe ]
 })
 export class PokemonCardComponent implements OnInit {
