@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Observable, concat, map, of, switchMap, tap, toArray, zip } from 'rxjs';
-import { PokemonTypeDamage } from 'src/app/interfaces';
-import { HttpService } from 'src/app/services';
+import { PokemonTypeDamage } from '../../interfaces';
+import { HttpService } from '../../services';
 
 @Component({
 	selector: 'app-pokemon',

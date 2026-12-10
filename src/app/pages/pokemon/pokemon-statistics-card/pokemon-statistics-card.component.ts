@@ -1,5 +1,5 @@
 import { Component, Input, OnChanges } from '@angular/core';
-import { PokemonService } from 'src/app/services';
+import { PokemonService } from '../../../services';
 
 @Component({
 	selector: 'app-pokemon-statistics-card',

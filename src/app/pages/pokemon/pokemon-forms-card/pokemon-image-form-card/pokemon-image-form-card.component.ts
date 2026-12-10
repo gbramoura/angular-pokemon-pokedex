@@ -1,9 +1,11 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { Router } from '@angular/router';
-import { HttpService } from 'src/app/services';
+import { HttpService } from '../../../../services';
+import { PipesModule } from '../../../../pipes/pipes.module';
 
 @Component({
 	selector: 'app-pokemon-image-form-card',
+	imports: [PipesModule],
 	templateUrl: './pokemon-image-form-card.component.html',
 	styleUrls: ['./pokemon-image-form-card.component.scss'],
 })

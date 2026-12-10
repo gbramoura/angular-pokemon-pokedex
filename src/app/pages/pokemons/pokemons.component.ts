@@ -13,7 +13,7 @@ import {
 	switchMap,
 	tap,
 } from 'rxjs';
-import { HttpService } from 'src/app/services';
+import { HttpService } from '../../../app/services';
 
 @Component({
 	selector: 'app-pokemons',

@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { HttpService } from 'src/app/services';
+import { HttpService } from '../../../services';
 
 @Component({
 	selector: 'app-pokemon-evolution-card',

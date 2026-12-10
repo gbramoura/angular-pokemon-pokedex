@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { PokemonImage } from 'src/app/interfaces';
-import { PokemonService } from 'src/app/services';
+import { PokemonImage } from '../../../interfaces';
+import { PokemonService } from '../../../services';
 
 @Component({
 	selector: 'app-pokemon-image-card',

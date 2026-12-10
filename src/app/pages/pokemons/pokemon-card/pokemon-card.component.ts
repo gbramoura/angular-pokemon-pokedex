@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { of, switchMap, tap } from 'rxjs';
-import { HttpService, PokemonFormattingService } from 'src/app/services';
-import { PokemonService } from 'src/app/services/pokemon.service';
+import { HttpService, PokemonFormattingService } from '../../../services';
+import { PokemonService } from '../../../services/pokemon.service';
 
 @Component({
 	selector: 'app-pokemon-card',

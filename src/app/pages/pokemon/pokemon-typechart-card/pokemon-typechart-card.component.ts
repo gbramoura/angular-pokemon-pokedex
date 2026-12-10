@@ -1,9 +1,6 @@
-import { Component, Input, OnChanges } from '@angular/core';
-import { HttpService, PokemonService } from 'src/app/services';
+import { Component, Input } from '@angular/core';
+import { PokemonService } from '../../../services';
 
-import { tap, concat } from 'rxjs';
-import { switchMap, toArray, map } from 'rxjs/operators';
-import { PokemonTypeChart } from 'src/app/interfaces';
 
 @Component({
 	selector: 'app-pokemon-typechart-card',

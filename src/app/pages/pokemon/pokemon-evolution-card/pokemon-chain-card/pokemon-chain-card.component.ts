@@ -1,7 +1,7 @@
-import { Component, Input, OnChanges, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Component, Input, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { switchMap, tap } from 'rxjs';
-import { HttpService } from 'src/app/services';
+import { HttpService } from '../../../../services';
 
 @Component({
 	selector: 'app-pokemon-chain-card',

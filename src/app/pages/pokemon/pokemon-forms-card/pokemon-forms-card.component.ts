@@ -1,5 +1,5 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { HttpService } from 'src/app/services';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { HttpService } from '../../../services';
 
 @Component({
 	selector: 'app-pokemon-forms-card',
