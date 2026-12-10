@@ -1,10 +1,14 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { MatCardModule } from '@angular/material/card';
 import { HttpService } from '../../../services';
+import { PokemonChainCardComponent } from './pokemon-chain-card/pokemon-chain-card.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
+	standalone: true,
 	selector: 'app-pokemon-evolution-card',
 	templateUrl: './pokemon-evolution-card.component.html',
-	styleUrls: ['./pokemon-evolution-card.component.scss'],
+	imports: [PokemonChainCardComponent, CommonModule, MatCardModule]
 })
 export class PokemonEvolutionCardComponent implements OnInit {
 	@Input() pokemon: any;

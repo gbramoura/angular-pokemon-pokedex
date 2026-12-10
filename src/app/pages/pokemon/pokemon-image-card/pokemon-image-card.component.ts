@@ -1,11 +1,16 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
+import { MatCardModule } from '@angular/material/card';
 import { PokemonImage } from '../../../interfaces';
 import { PokemonService } from '../../../services';
+import { CapitalizeAlTextPipe } from '../../../pipes';
 
 @Component({
+	standalone: true,
 	selector: 'app-pokemon-image-card',
 	templateUrl: './pokemon-image-card.component.html',
-	styleUrls: ['./pokemon-image-card.component.scss'],
+    imports: [CapitalizeAlTextPipe, CommonModule, MatCardModule, MatIconModule]
 })
 export class PokemonImageCardComponent implements OnChanges {
 	@Input() pokemon: any;

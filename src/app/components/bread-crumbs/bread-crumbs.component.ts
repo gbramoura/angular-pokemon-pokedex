@@ -1,15 +1,16 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, NavigationEnd, Router, RouterModule, RouterOutlet } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router, RouterModule } from '@angular/router';
 import { distinctUntilChanged } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { PokemonFormattingService } from '../../services/pokemon-formatting.service';
 import { BreadCrumb } from '../../interfaces';
 import { MatIconModule } from '@angular/material/icon';
+import { CommonModule } from '@angular/common';
 
 @Component({
   standalone: true,
   selector: 'app-bread-crumbs',
-  imports: [MatIconModule, RouterModule, RouterOutlet],
+  imports: [MatIconModule, RouterModule, CommonModule],
   templateUrl: './bread-crumbs.component.html',
 })
 export class BreadCrumbsComponent implements OnInit {

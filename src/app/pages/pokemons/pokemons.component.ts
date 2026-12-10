@@ -2,10 +2,8 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import {
 	debounceTime,
-	distinctUntilChanged,
 	map,
 	merge,
-	Observable,
 	of,
 	startWith,
 	Subject,
@@ -14,11 +12,27 @@ import {
 	tap,
 } from 'rxjs';
 import { HttpService } from '../../../app/services';
+import { CommonModule } from '@angular/common';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { PokemonCardComponent } from './pokemon-card/pokemon-card.component';
+import { FormsModule } from '@angular/forms';
+import { LoaderComponent } from '../../components/loader/loader.component';
 
 @Component({
+	standalone: true,
 	selector: 'app-pokemons',
 	templateUrl: './pokemons.component.html',
-	styleUrls: ['./pokemons.component.scss'],
+	imports: [
+		CommonModule,
+		MatFormFieldModule,
+		MatIconModule,
+		MatPaginatorModule,
+		FormsModule,
+		PokemonCardComponent,
+		LoaderComponent
+	]
 })
 export class PokemonsComponent implements OnInit, OnDestroy, AfterViewInit {
 	isLoading: boolean = false;

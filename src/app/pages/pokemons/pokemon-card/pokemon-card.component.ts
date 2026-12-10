@@ -1,12 +1,17 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { of, switchMap, tap } from 'rxjs';
+import { tap } from 'rxjs';
 import { HttpService, PokemonFormattingService } from '../../../services';
 import { PokemonService } from '../../../services/pokemon.service';
+import { MatCardModule } from '@angular/material/card';
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { CapitalizeAlTextPipe } from '../../../pipes';
 
 @Component({
+	standalone: true,
 	selector: 'app-pokemon-card',
 	templateUrl: './pokemon-card.component.html',
-	styleUrls: ['./pokemon-card.component.scss'],
+	imports: [ MatCardModule, CommonModule, RouterModule, CapitalizeAlTextPipe ]
 })
 export class PokemonCardComponent implements OnInit {
 	@Input() id: string | undefined;

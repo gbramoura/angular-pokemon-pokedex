@@ -1,13 +1,14 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { Router } from '@angular/router';
 import { HttpService } from '../../../../services';
-import { PipesModule } from '../../../../pipes/pipes.module';
+import { CommonModule } from '@angular/common';
+import { CapitalizeAlTextPipe } from '../../../../pipes';
 
 @Component({
+	standalone: true,
+	imports: [CommonModule, CapitalizeAlTextPipe],
 	selector: 'app-pokemon-image-form-card',
-	imports: [PipesModule],
 	templateUrl: './pokemon-image-form-card.component.html',
-	styleUrls: ['./pokemon-image-form-card.component.scss'],
 })
 export class PokemonImageFormCardComponent implements OnChanges {
 	@Input() pokemon: any;

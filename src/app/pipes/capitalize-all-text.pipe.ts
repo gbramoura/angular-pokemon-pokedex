@@ -3,6 +3,7 @@ import { PokemonFormattingService } from '../services';
 
 @Pipe({
 	name: 'capitalizeAllText',
+	standalone: true
 })
 export class CapitalizeAlTextPipe implements PipeTransform {
 	constructor(private format: PokemonFormattingService) {}

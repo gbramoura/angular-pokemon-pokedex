@@ -1,10 +1,14 @@
 import { Component, Input, OnChanges } from '@angular/core';
+import { MatCardModule } from '@angular/material/card';
 import { PokemonService } from '../../../services';
+import { CommonModule } from '@angular/common';
+
 
 @Component({
+	standalone: true,
 	selector: 'app-pokemon-statistics-card',
 	templateUrl: './pokemon-statistics-card.component.html',
-	styleUrls: ['./pokemon-statistics-card.component.scss'],
+	imports: [CommonModule, MatCardModule]
 })
 export class PokemonStatisticsCardComponent implements OnChanges {
 	@Input() pokemon: any;

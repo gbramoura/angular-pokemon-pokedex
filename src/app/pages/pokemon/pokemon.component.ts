@@ -3,11 +3,30 @@ import { ActivatedRoute } from '@angular/router';
 import { Observable, concat, map, of, switchMap, tap, toArray, zip } from 'rxjs';
 import { PokemonTypeDamage } from '../../interfaces';
 import { HttpService } from '../../services';
+import { CommonModule } from '@angular/common';
+import { PokemonFormsCardComponent } from './pokemon-forms-card/pokemon-forms-card.component';
+import { PokemonDetailsCardComponent } from './pokemon-details-card/pokemon-details-card.component';
+import { PokemonEvolutionCardComponent } from './pokemon-evolution-card/pokemon-evolution-card.component';
+import { PokemonImageCardComponent } from './pokemon-image-card/pokemon-image-card.component';
+import { PokemonStatisticsCardComponent } from './pokemon-statistics-card/pokemon-statistics-card.component';
+import { PokemonTypechartCardComponent } from './pokemon-typechart-card/pokemon-typechart-card.component';
+import { LoaderComponent } from '../../components/loader/loader.component';
+
 
 @Component({
+	standalone: true,
 	selector: 'app-pokemon',
 	templateUrl: './pokemon.component.html',
-	styleUrls: ['./pokemon.component.scss'],
+	imports: [
+		PokemonFormsCardComponent,
+		PokemonDetailsCardComponent,
+		PokemonEvolutionCardComponent,
+		PokemonImageCardComponent,
+		PokemonStatisticsCardComponent,
+		PokemonTypechartCardComponent,
+		LoaderComponent,
+		CommonModule
+	]
 })
 export class PokemonComponent implements OnInit {
 	public isLoading: boolean = false;
@@ -29,9 +48,6 @@ export class PokemonComponent implements OnInit {
 	public pokemonFormData: any = null;
 	public pokemonEvolutionChainData: any = null;
 	public pokemonTypeChartData: any = null;
-
-	// dados dos form
-	// dados das evoluções
 
 	public loadPokemonData(): void {
 		this.isLoading = true;

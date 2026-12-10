@@ -2,11 +2,14 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { switchMap, tap } from 'rxjs';
 import { HttpService } from '../../../../services';
+import { CommonModule } from '@angular/common';
+import { CapitalizeAlTextPipe } from '../../../../pipes';
 
 @Component({
+	standalone: true,
 	selector: 'app-pokemon-chain-card',
 	templateUrl: './pokemon-chain-card.component.html',
-	styleUrls: ['./pokemon-chain-card.component.scss'],
+	imports: [CommonModule, CapitalizeAlTextPipe]
 })
 export class PokemonChainCardComponent implements OnInit {
 	@Input() pokemonSpeciesId: any;

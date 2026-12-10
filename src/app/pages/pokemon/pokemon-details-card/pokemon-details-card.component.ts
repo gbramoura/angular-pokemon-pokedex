@@ -1,9 +1,12 @@
+import { CommonModule } from '@angular/common';
 import { Component, Input, OnChanges } from '@angular/core';
+import { MatCardModule } from '@angular/material/card';
+import { CapitalizeAlTextPipe } from '../../../pipes';
 
 @Component({
 	selector: 'app-pokemon-details-card',
 	templateUrl: './pokemon-details-card.component.html',
-	styleUrls: ['./pokemon-details-card.component.scss'],
+	imports: [CommonModule, CapitalizeAlTextPipe, MatCardModule]
 })
 export class PokemonDetailsCardComponent implements OnChanges {
 	@Input() pokemon: any;
