@@ -11,8 +11,8 @@ import { CapitalizeAlTextPipe } from '../../../pipes';
 	standalone: true,
 	selector: 'app-pokemon-card',
 	templateUrl: './pokemon-card.component.html',
-	styleUrls: [ './pokemon-card.component.css' ],
-	imports: [ MatCardModule, CommonModule, RouterModule, CapitalizeAlTextPipe ]
+	styleUrls: ['./pokemon-card.component.scss'],
+	imports: [MatCardModule, CommonModule, RouterModule, CapitalizeAlTextPipe],
 })
 export class PokemonCardComponent implements OnInit {
 	@Input() id: string | undefined;
@@ -23,7 +23,7 @@ export class PokemonCardComponent implements OnInit {
 	constructor(
 		private http: HttpService,
 		public poke: PokemonService,
-		public format: PokemonFormattingService
+		public format: PokemonFormattingService,
 	) {}
 
 	ngOnInit(): void {

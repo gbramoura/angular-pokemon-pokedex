@@ -14,6 +14,7 @@ import {
 import { HttpService } from '../../../app/services';
 import { CommonModule } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { PokemonCardComponent } from './pokemon-card/pokemon-card.component';
@@ -24,19 +25,20 @@ import { LoaderComponent } from '../../components/loader/loader.component';
 	standalone: true,
 	selector: 'app-pokemons',
 	templateUrl: './pokemons.component.html',
-	styleUrls: [ './pokemons.component.css' ],
+	styleUrls: ['./pokemons.component.scss'],
 	imports: [
 		CommonModule,
 		MatFormFieldModule,
+		MatInputModule,
 		MatIconModule,
 		MatPaginatorModule,
 		FormsModule,
 		PokemonCardComponent,
-		LoaderComponent
-	]
+		LoaderComponent,
+	],
 })
 export class PokemonsComponent implements OnInit, OnDestroy, AfterViewInit {
-	isLoading: boolean = false;
+	isLoading: boolean = true;
 	pokemons: any[] = [];
 
 	public filterSubject: Subject<void> = new Subject();
@@ -65,7 +67,7 @@ export class PokemonsComponent implements OnInit, OnDestroy, AfterViewInit {
 				switchMap(() =>
 					this.http
 						.getPokemons(10000, 0)
-						.pipe(map((data) => (!data.results ? [] : data.results)))
+						.pipe(map((data) => (!data.results ? [] : data.results))),
 				),
 				switchMap((results) => {
 					const filterRes = this.filterPokemon(this.filterStr, results);
@@ -73,14 +75,14 @@ export class PokemonsComponent implements OnInit, OnDestroy, AfterViewInit {
 					return of(
 						filterRes.slice(
 							this.pageIndex * this.pageSize,
-							(this.pageIndex + 1) * this.pageSize
-						)
+							(this.pageIndex + 1) * this.pageSize,
+						),
 					);
-				})
+				}),
 			)
 			.subscribe((results) => {
 				this.pokemons = results;
-				this.isLoading = false;
+				// this.isLoading = false;
 			});
 	}
 
@@ -100,7 +102,7 @@ export class PokemonsComponent implements OnInit, OnDestroy, AfterViewInit {
 
 	filterPokemon(search: string, pokemons: any[]): any[] {
 		return pokemons.filter((result: any) =>
-			String(result.name).toLowerCase().replace('-', ' ').includes(search.toLowerCase())
+			String(result.name).toLowerCase().replace('-', ' ').includes(search.toLowerCase()),
 		);
 	}
 }

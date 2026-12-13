@@ -1,13 +1,14 @@
 <ol class="breadcrumb">
-	<li *ngFor="let breadcrumb of breadcrumbs">
-		<a class="title" [routerLink]="breadcrumb.url" routerLinkActive="router-link-active">
-			{{ breadcrumb.label }}
-		</a>
-
-		<span *ngIf="breadcrumbs[breadcrumbs.length - 1] !== breadcrumb">
-			<mat-icon>
-				<span class="material-symbols-outlined"> arrow_forward_ios </span>
-			</mat-icon>
-		</span>
-	</li>
+	@for (breadcrumb of breadcrumbs; track breadcrumb.label) {
+		<li>
+			<a class="title" [routerLink]="breadcrumb.url" routerLinkActive="router-link-active">
+				{{ breadcrumb.label }}
+			</a>
+			@if (breadcrumbs[breadcrumbs.length - 1] !== breadcrumb) {
+				<mat-icon>
+					<span class="material-symbols-outlined"> arrow_forward_ios </span>
+				</mat-icon>
+			}
+		</li>
+	}
 </ol>

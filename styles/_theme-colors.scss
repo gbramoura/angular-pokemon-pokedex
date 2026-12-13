@@ -1,0 +1,178 @@
+@use '@angular/material' as mat;
+
+:root,
+:host {
+	@include mat.theme-overrides(
+		(
+			primary: #bf0703,
+			on-primary: #ffffff,
+			primary-container: #ffdad4,
+			on-primary-container: #410000,
+			inverse-primary: #ffb4a8,
+			primary-fixed: #ffdad4,
+			primary-fixed-dim: #ffb4a8,
+			on-primary-fixed: #410000,
+			on-primary-fixed-variant: #930000,
+			secondary: #5a5f61,
+			on-secondary: #ffffff,
+			secondary-container: #dee3e5,
+			on-secondary-container: #171c1e,
+			secondary-fixed: #dee3e5,
+			secondary-fixed-dim: #c2c7c9,
+			on-secondary-fixed: #171c1e,
+			on-secondary-fixed-variant: #424849,
+			tertiary: #5d5f5f,
+			on-tertiary: #ffffff,
+			tertiary-container: #e2e2e2,
+			on-tertiary-container: #1a1c1c,
+			tertiary-fixed: #e2e2e2,
+			tertiary-fixed-dim: #c6c6c7,
+			on-tertiary-fixed: #1a1c1c,
+			on-tertiary-fixed-variant: #454747,
+			background: #fcf9f8,
+			on-background: #1c1b1c,
+			surface: #fcf9f8,
+			surface-dim: #dcd9d9,
+			surface-bright: #fcf9f8,
+			surface-container-lowest: #ffffff,
+			surface-container-low: #f6f3f2,
+			surface-container: #f0eded,
+			surface-container-high: #ebe7e7,
+			surface-container-highest: #e5e2e1,
+			on-surface: #1c1b1c,
+			shadow: #000000,
+			scrim: #000000,
+			surface-tint: #5a5f61,
+			inverse-surface: #313030,
+			inverse-on-surface: #f3f0ef,
+			outline: #747879,
+			outline-variant: #c4c7c8,
+			neutral: #787777,
+			neutral10: #1c1b1c,
+			error: #ba1a1a,
+			error-container: #ffdad6,
+			on-error: #ffffff,
+			on-error-container: #410002,
+			surface-variant: #e0e3e4,
+			on-surface-variant: #434749,
+			neutral-variant: #747879,
+			neutral-variant20: #2d3132,
+			inverse-secondary: #c2c7c9,
+			inverse-tertiary: #c6c6c7,
+		)
+	);
+}
+
+/* Dark Theme */
+.dark {
+	@include mat.theme-overrides(
+		(
+			primary: #ffb4a8,
+			on-primary: #690000,
+			primary-container: #930000,
+			on-primary-container: #ffdad4,
+			inverse-primary: #bf0703,
+			primary-fixed: #ffdad4,
+			primary-fixed-dim: #ffb4a8,
+			on-primary-fixed: #410000,
+			on-primary-fixed-variant: #930000,
+			secondary: #c2c7c9,
+			on-secondary: #2c3133,
+			secondary-container: #424849,
+			on-secondary-container: #dee3e5,
+			secondary-fixed: #dee3e5,
+			secondary-fixed-dim: #c2c7c9,
+			on-secondary-fixed: #171c1e,
+			on-secondary-fixed-variant: #424849,
+			tertiary: #c6c6c7,
+			on-tertiary: #2f3131,
+			tertiary-container: #454747,
+			on-tertiary-container: #e2e2e2,
+			tertiary-fixed: #e2e2e2,
+			tertiary-fixed-dim: #c6c6c7,
+			on-tertiary-fixed: #1a1c1c,
+			on-tertiary-fixed-variant: #454747,
+			background: #131313,
+			on-background: #e5e2e1,
+			surface: #131313,
+			surface-dim: #131313,
+			surface-bright: #393939,
+			surface-container-lowest: #0e0e0e,
+			surface-container-low: #1c1b1c,
+			surface-container: #201f20,
+			surface-container-high: #2a2a2a,
+			surface-container-highest: #353535,
+			on-surface: #e5e2e1,
+			shadow: #000000,
+			scrim: #000000,
+			surface-tint: #c2c7c9,
+			inverse-surface: #e5e2e1,
+			inverse-on-surface: #313030,
+			outline: #8d9193,
+			outline-variant: #434749,
+			neutral: #787777,
+			neutral10: #1c1b1c,
+			error: #ffb4ab,
+			error-container: #93000a,
+			on-error: #690005,
+			on-error-container: #ffdad6,
+			surface-variant: #434749,
+			on-surface-variant: #c4c7c8,
+			neutral-variant: #747879,
+			neutral-variant20: #2d3132,
+			inverse-secondary: #5a5f61,
+			inverse-tertiary: #5d5f5f,
+		)
+	);
+}
+
+/* Typography */
+:root,
+:host {
+	/* core typography tokens are not generating css variables, hence below */
+	--mat-sys-brand-font-family: Roboto;
+	--mat-sys-plain-font-family: Roboto;
+	--mat-sys-bold-font-weight: 700;
+	--mat-sys-medium-font-weight: 500;
+	--mat-sys-regular-font-weight: 400;
+
+	@include mat.theme-overrides(
+		(
+			brand-family: Roboto,
+			plain-family: Roboto,
+			bold-weight: 700,
+			medium-weight: 500,
+			regular-weight: 400,
+		)
+	);
+}
+
+/* Typography */
+:root,
+:host {
+	/* core typography tokens are not generating css variables, hence below */
+	--mat-sys-brand-font-family: Roboto;
+	--mat-sys-plain-font-family: Roboto;
+	--mat-sys-bold-font-weight: 700;
+	--mat-sys-medium-font-weight: 500;
+	--mat-sys-regular-font-weight: 400;
+
+	@include mat.theme-overrides(
+		(
+			brand-family: Roboto,
+			plain-family: Roboto,
+			bold-weight: 700,
+			medium-weight: 500,
+			regular-weight: 400,
+		)
+	);
+}
+
+html,
+body {
+	height: 100%;
+}
+body {
+	margin: 0;
+	font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
