@@ -16,9 +16,11 @@
 	</div>
 
 	<div class="pokemons-wrapper">
-		<div class="pokemon" *ngFor="let pokemon of pokemons">
-			<app-pokemon-card [id]="pokemon.name"></app-pokemon-card>
-		</div>
+		@for (pokemon of pokemons; track pokemon.name) {
+			<div class="pokemon">
+				<app-pokemon-card [id]="pokemon.name"></app-pokemon-card>
+			</div>
+		}
 	</div>
 
 	<div class="paginator-wrapper">

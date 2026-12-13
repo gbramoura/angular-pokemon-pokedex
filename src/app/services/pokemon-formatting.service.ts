@@ -1,11 +1,8 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class PokemonFormattingService {
-
-  constructor() { }
+	constructor() {}
 
 	/**
 	 * This function should receive a unformatted text and
@@ -14,7 +11,8 @@ export class PokemonFormattingService {
 	 * @returns {string} return the formatted text
 	 */
 	getFormattedPokemonName(text: string = ''): string {
-		return text.replace(/-/g, ' ').replace(/\w\S*/g, (w) => (w.replace(/^\w/, (c) => c.toUpperCase())));
+		return text
+			.replace(/-/g, ' ')
+			.replace(/\w\S*/g, (w) => w.replace(/^\w/, (c) => c.toUpperCase()));
 	}
-
 }

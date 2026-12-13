@@ -58,8 +58,6 @@ export class BreadCrumbsComponent implements OnInit, OnDestroy {
 			let label: string = this.format.getFormattedPokemonName(rec);
 			let url: string = urls.filter((u, i) => i <= index).join('/');
 
-			console.log({ label, url });
-
 			if (rec.startsWith(':') && !!router.snapshot) {
 				const paramName = rec.split(':')[1];
 

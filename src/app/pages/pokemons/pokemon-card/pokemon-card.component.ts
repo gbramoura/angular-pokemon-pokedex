@@ -1,5 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { tap } from 'rxjs';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import { Subject, tap } from 'rxjs';
 import { HttpService, PokemonFormattingService } from '../../../services';
 import { PokemonService } from '../../../services/pokemon.service';
 import { MatCardModule } from '@angular/material/card';
@@ -20,20 +20,28 @@ export class PokemonCardComponent implements OnInit {
 	pokemon: any | undefined;
 	color: string | undefined;
 
+	private destroy$ = new Subject<void>();
+
 	constructor(
 		private http: HttpService,
 		public poke: PokemonService,
 		public format: PokemonFormattingService,
+		private cdr: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
 		this.http
 			.getPokemon(this.id as string)
-			.pipe(tap((pokemon) => (this.pokemon = pokemon)))
+			.pipe(
+				tap((pokemon) => {
+					this.pokemon = pokemon;
+					this.cdr.detectChanges();
+				}),
+			)
 			.subscribe();
 	}
 
-	public getPokemonImage(pokemon: any, isHome: boolean = false) {
+	getPokemonImage(pokemon: any, isHome: boolean = false) {
 		if (isHome) {
 			return pokemon.sprites.other.home.front_default;
 		}

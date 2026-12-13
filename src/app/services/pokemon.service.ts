@@ -1,17 +1,14 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class PokemonService {
+	constructor() {}
 
-  constructor() {}
-
-  /**
-   * It should return the pokemon type hexa color
-   * @param {string} type: the pokemon type
-   * @returns {string} hexadecimal color
-   */
+	/**
+	 * It should return the pokemon type hexa color
+	 * @param {string} type: the pokemon type
+	 * @returns {string} hexadecimal color
+	 */
 	public getPokemonTypeColor(type: string): string {
 		switch (type) {
 			case 'normal':
@@ -76,8 +73,15 @@ export class PokemonService {
 	 * @param {number} ev the EV's of pokemon
 	 * @returns the value of stat
 	 */
-	public getPokemonOthersStats(nature: boolean, base: number, level: number, iv: number = 0, ev: number = 0): number {
-		return Math.floor(((((2 * base + iv + Math.floor(ev * 0.25)) * level) / 100) + 5) * (nature ? 1.1 : 0.9));
+	public getPokemonOthersStats(
+		nature: boolean,
+		base: number,
+		level: number,
+		iv: number = 0,
+		ev: number = 0,
+	): number {
+		return Math.floor(
+			(((2 * base + iv + Math.floor(ev * 0.25)) * level) / 100 + 5) * (nature ? 1.1 : 0.9),
+		);
 	}
-
 }
