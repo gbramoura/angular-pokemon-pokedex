@@ -1,41 +1,51 @@
 # AngularPokemonPokedex
 
-O projeto da pokedex feito em angular veio da vontade de atualizar meu conhecimento em angular, e tambem fazer uma pagina que me auxilia-se enquanto eu jogava algum jogo relacionado a pokemon.
+This Pokédex project built with Angular was created to update my Angular knowledge and to build a helper page for when I play Pokémon-related games.
 
-No projeto temos a pagina inicial painel de controle (Dashboard), onde uma lista de pokemons e tambem uma barra de pesquisa pode ser vista. Na barra de pesquisa tem-se a possibilidade de encontrar o pokemon apenas pelo seu nome.
+## Features
 
-A pagina de Painel de Controle pode ser vista a baixo:
+### Dashboard Page
+
+The home page (Dashboard) displays a list of Pokémon along with a search bar. The search bar allows finding Pokémon by name only.
+
+Dashboard preview:
+
 <p align="center"> <img src="assets/angular-dashboard.png" style="border-radius: 5px; width: 80%;"> </p>
 
-A pagina de detalhamento de pokemons, contem algumas propriedades dos pokemons e estas foram escolhidas tendo como base oque era necessario durante minhas noites de jogos com meus amigos. Na pagina em questão é possivel ver os seguintes recursos:
+### Pokémon Details Page
 
-- Card com fotos do pokemon (Normal e Shiny).
-- Card com algumas descrições chaves do pokemon.
-- Card com os estatus base e maximo que o pokemon possui.
-- Card com a tabela de tipo (Qual o tipo é efetivo).
-- Card com a linha de evolução do Pokemon.
+The Pokémon details page contains various properties selected based on what was needed during game nights with friends. The following features are available:
 
-_Observação: Na linha de evolução do pokemon alguns recuros não foram implementados como esperado._
+- Card with Pokémon images (Normal and Shiny)
+- Card with key Pokémon descriptions
+- Card with base and maximum stats
+- Card with type effectiveness table
+- Card with Pokémon evolution line
 
-A pagina de Detalhes Pokemons pode ser vista a baixo:
+> **Note:** Some features in the evolution line were not implemented as expected.
+
+Pokémon Details preview:
+
 <p align="center"> <img src="assets/angular-details.png" style="border-radius: 5px; width: 80%;"> </p>
 
-## Sobre o Projeto
+## About the Project
 
-No projeto foi utilizado:
- - [Typscript](https://www.typescriptlang.org/). Versão 4.7.2
- - [Angular](https://angular.io/). Versão 14.1
- - [Angular-Material](https://material.angular.io/). Versão 14.1
- - [RxJS](https://rxjs.dev/). Versão 7.5.0
+The following technologies and versions are used:
 
-## Configuração do Projeto
+- [TypeScript](https://www.typescriptlang.org/) - Version ~6.0.0
+- [Angular](https://angular.io/) - Version ^22.3.2
+- [Angular Material](https://material.angular.io/) - Version ^22.3.2
+- [RxJS](https://rxjs.dev/) - Version ~7.5.0
+- [Zone.js](https://github.com/angular/zone.js) - Version ~0.16.3
 
-### Como gerar os arquivos para fazer publicação nas paginas do Github
+## Project Setup
 
-Você deve executar o comando a seguir para gerar os arquivos necessarios para fazer a publicação do projeto.
+### Generating files for GitHub Pages deployment
+
+Run the following command to generate the necessary files for project deployment:
 
 ```shell
 ng build --output-path docs --base-href /angular-pokemon-pokedex/
 ```
 
-_Observação: Você deve fazer uma copia do arquivo `index.hmtl` e renomea-lo para `404.html`._
+> **Note:** You must make a copy of the `index.html` file and rename it to `404.html`.
