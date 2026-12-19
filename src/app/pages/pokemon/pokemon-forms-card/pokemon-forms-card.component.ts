@@ -8,6 +8,7 @@ import { PokemonImageFormCardComponent } from './pokemon-image-form-card/pokemon
 	standalone: true,
 	selector: 'app-pokemon-forms-card',
 	templateUrl: './pokemon-forms-card.component.html',
+	styleUrls: [ './pokemon-forms-card.component.scss' ],
 	imports: [PokemonImageFormCardComponent, CommonModule, MatCardModule]
 })
 export class PokemonFormsCardComponent implements OnChanges {

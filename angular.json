@@ -65,7 +65,8 @@
 							"buildTarget": "angular-pokemon-pokedex:build:production"
 						},
 						"development": {
-							"buildTarget": "angular-pokemon-pokedex:build:development"
+							"buildTarget": "angular-pokemon-pokedex:build:development",
+							"proxyConfig": "proxy.conf.json"
 						}
 					}
 				}

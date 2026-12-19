@@ -8,6 +8,7 @@ import { CommonModule } from '@angular/common';
 	standalone: true,
 	selector: 'app-pokemon-statistics-card',
 	templateUrl: './pokemon-statistics-card.component.html',
+	styleUrls: [ './pokemon-statistics-card.component.scss' ],
 	imports: [CommonModule, MatCardModule]
 })
 export class PokemonStatisticsCardComponent implements OnChanges {

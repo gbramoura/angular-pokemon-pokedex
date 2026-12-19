@@ -9,6 +9,7 @@ import { CapitalizeAlTextPipe } from '../../../../pipes';
 	imports: [CommonModule, CapitalizeAlTextPipe],
 	selector: 'app-pokemon-image-form-card',
 	templateUrl: './pokemon-image-form-card.component.html',
+	styleUrls: [ './pokemon-image-form-card.component.scss' ],
 })
 export class PokemonImageFormCardComponent implements OnChanges {
 	@Input() pokemon: any;

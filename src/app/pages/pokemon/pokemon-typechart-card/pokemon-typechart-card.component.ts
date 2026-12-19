@@ -9,6 +9,7 @@ import { CapitalizeAlTextPipe } from '../../../pipes';
 	standalone: true,
 	selector: 'app-pokemon-typechart-card',
 	templateUrl: './pokemon-typechart-card.component.html',
+	styleUrls: [ './pokemon-typechart-card.component.scss' ],
 	imports: [CommonModule, MatCardModule, CapitalizeAlTextPipe]
 })
 export class PokemonTypechartCardComponent {

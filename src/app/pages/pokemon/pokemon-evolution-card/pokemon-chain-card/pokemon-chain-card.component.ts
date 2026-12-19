@@ -9,6 +9,7 @@ import { CapitalizeAlTextPipe } from '../../../../pipes';
 	standalone: true,
 	selector: 'app-pokemon-chain-card',
 	templateUrl: './pokemon-chain-card.component.html',
+	styleUrls: [ './pokemon-chain-card.component.scss' ],
 	imports: [CommonModule, CapitalizeAlTextPipe]
 })
 export class PokemonChainCardComponent implements OnInit {

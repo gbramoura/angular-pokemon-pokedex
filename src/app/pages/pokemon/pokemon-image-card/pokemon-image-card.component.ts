@@ -10,6 +10,7 @@ import { CapitalizeAlTextPipe } from '../../../pipes';
 	standalone: true,
 	selector: 'app-pokemon-image-card',
 	templateUrl: './pokemon-image-card.component.html',
+	styleUrls: [ './pokemon-image-card.component.scss' ],
     imports: [CapitalizeAlTextPipe, CommonModule, MatCardModule, MatIconModule]
 })
 export class PokemonImageCardComponent implements OnChanges {

@@ -1,9 +1,21 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Observable, concat, map, of, switchMap, tap, toArray, zip } from 'rxjs';
+import {
+	Observable,
+	concat,
+	map,
+	of,
+	switchMap,
+	tap,
+	toArray,
+	zip,
+	catchError,
+	throwError,
+} from 'rxjs';
 import { PokemonTypeDamage } from '../../interfaces';
 import { HttpService } from '../../services';
 import { CommonModule } from '@angular/common';
+import { MatButtonModule } from '@angular/material/button';
 import { PokemonFormsCardComponent } from './pokemon-forms-card/pokemon-forms-card.component';
 import { PokemonDetailsCardComponent } from './pokemon-details-card/pokemon-details-card.component';
 import { PokemonEvolutionCardComponent } from './pokemon-evolution-card/pokemon-evolution-card.component';
@@ -12,12 +24,11 @@ import { PokemonStatisticsCardComponent } from './pokemon-statistics-card/pokemo
 import { PokemonTypechartCardComponent } from './pokemon-typechart-card/pokemon-typechart-card.component';
 import { LoaderComponent } from '../../components/loader/loader.component';
 
-
 @Component({
 	standalone: true,
 	selector: 'app-pokemon',
 	templateUrl: './pokemon.component.html',
-	styleUrls: [ './pokemon.component.css' ],
+	styleUrls: ['./pokemon.component.scss'],
 	imports: [
 		PokemonFormsCardComponent,
 		PokemonDetailsCardComponent,
@@ -26,22 +37,23 @@ import { LoaderComponent } from '../../components/loader/loader.component';
 		PokemonStatisticsCardComponent,
 		PokemonTypechartCardComponent,
 		LoaderComponent,
-		CommonModule
-	]
+		CommonModule,
+		MatButtonModule,
+	],
 })
 export class PokemonComponent implements OnInit {
 	public isLoading: boolean = false;
+	public errorMessage: string = '';
 
 	constructor(
 		private route: ActivatedRoute,
 		private httpService: HttpService,
-		private activeRoute: ActivatedRoute
+		private activeRoute: ActivatedRoute,
+		private cdr: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
-		this.activeRoute.params.subscribe((routeParams) => {
-			this.loadPokemonData();
-		});
+		this.loadPokemonData();
 	}
 
 	public pokemonMainData: any = null;
@@ -52,7 +64,14 @@ export class PokemonComponent implements OnInit {
 
 	public loadPokemonData(): void {
 		this.isLoading = true;
+		this.errorMessage = '';
 		const pokemonId = this.getPokemonId();
+
+		if (!pokemonId) {
+			this.errorMessage = 'Invalid Pokemon ID';
+			this.isLoading = false;
+			return;
+		}
 
 		this.httpService
 			.getPokemon(pokemonId)
@@ -69,11 +88,18 @@ export class PokemonComponent implements OnInit {
 						of(pokemonSpecieData),
 						this.httpService.getPokemonForm(pokemonId),
 						this.httpService.getPokemonEvolutionChain(
-							this.httpService.getID(pokemonSpecieData.evolution_chain.url)
+							this.httpService.getID(pokemonSpecieData.evolution_chain.url),
 						),
 						this.getPokemonTypeChartData(pokemonMainData),
 					]);
-				})
+				}),
+				catchError((error) => {
+					console.error('Failed to load Pokemon data:', error);
+					this.errorMessage = 'Failed to load Pokemon data. Please try again.';
+					this.isLoading = false;
+
+					return throwError(() => error);
+				}),
 			)
 			.subscribe({
 				next: ([
@@ -90,6 +116,13 @@ export class PokemonComponent implements OnInit {
 					this.pokemonTypeChartData = pokemonTypeChartData;
 
 					this.isLoading = false;
+					this.cdr.detectChanges();
+				},
+				error: (error) => {
+					console.error('Subscription error:', error);
+					this.errorMessage = 'Failed to load Pokemon data. Please try again.';
+					this.isLoading = false;
+					this.cdr.detectChanges();
 				},
 			});
 	}
@@ -106,13 +139,13 @@ export class PokemonComponent implements OnInit {
 								pokemonType.damage_relations.double_damage_from.map(
 									(doubleDamage: any) => {
 										damaged.push({ type: doubleDamage.name, damage: 2 });
-									}
+									},
 								);
 
 								pokemonType.damage_relations.half_damage_from.map(
 									(halfDamage: any) => {
 										damaged.push({ type: halfDamage.name, damage: 0.5 });
-									}
+									},
 								);
 
 								pokemonType.damage_relations.no_damage_from.map((noDamage: any) => {
@@ -120,20 +153,20 @@ export class PokemonComponent implements OnInit {
 								});
 
 								return damaged;
-							})
+							}),
 						);
-					})
+					}),
 				).pipe(
 					toArray(),
 					map((damagedTypes: any) => {
 						return pokemonTypesData.results.map((result: any) => {
 							let filterDamaged = damagedTypes[0].filter(
-								(e: any) => e.type == result.name
+								(e: any) => e.type == result.name,
 							);
 
 							if (damagedTypes.length >= 2) {
 								filterDamaged = [...filterDamaged, ...damagedTypes[1]].filter(
-									(e) => e.type == result.name
+									(e) => e.type == result.name,
 								);
 							}
 
@@ -143,7 +176,7 @@ export class PokemonComponent implements OnInit {
 									: filterDamaged.reduce((a: any, b: any) => {
 											a.damage *= b.damage;
 											return a;
-									  }).damage;
+										}).damage;
 
 							return { name: result.name, damage: finalDamageTakenByType };
 						});
@@ -157,9 +190,9 @@ export class PokemonComponent implements OnInit {
 							PokemonTypesData: finalTypes,
 							PokemonTypesDamagedData: finalDamagedTypes,
 						};
-					})
+					}),
 				);
-			})
+			}),
 		);
 	}
 

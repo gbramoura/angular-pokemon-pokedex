@@ -6,6 +6,7 @@ import { CapitalizeAlTextPipe } from '../../../pipes';
 @Component({
 	selector: 'app-pokemon-details-card',
 	templateUrl: './pokemon-details-card.component.html',
+	styleUrls: [ './pokemon-details-card.component.scss' ],
 	imports: [CommonModule, CapitalizeAlTextPipe, MatCardModule]
 })
 export class PokemonDetailsCardComponent implements OnChanges {

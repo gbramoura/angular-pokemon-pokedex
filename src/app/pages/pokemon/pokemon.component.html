@@ -1,6 +1,13 @@
 <app-loader [isLoading]="isLoading"></app-loader>
 
-<div *ngIf="!isLoading" class="container">
+@if (errorMessage) {
+	<div class="error-container">
+		<p class="error-message">{{ errorMessage }}</p>
+		<button mat-raised-button color="primary" (click)="loadPokemonData()">Retry</button>
+	</div>
+}
+
+<div *ngIf="!isLoading && !errorMessage" class="container">
 	<app-pokemon-image-card [pokemon]="pokemonMainData"></app-pokemon-image-card>
 
 	<app-pokemon-details-card

@@ -8,6 +8,7 @@ import { CommonModule } from '@angular/common';
 	standalone: true,
 	selector: 'app-pokemon-evolution-card',
 	templateUrl: './pokemon-evolution-card.component.html',
+	styleUrls: [ './pokemon-evolution-card.component.scss' ],
 	imports: [PokemonChainCardComponent, CommonModule, MatCardModule]
 })
 export class PokemonEvolutionCardComponent implements OnInit {

@@ -1,16 +1,17 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { catchError, Observable, of } from 'rxjs';
+import { catchError, Observable, of, throwError } from 'rxjs';
 import { environment } from '../../environments/environment';
 
 @Service()
 export class HttpService {
 	private http = inject(HttpClient);
 
-	private handleError<T>(operation = 'operation', result?: T): any {
+	private handleError<T>(operation = 'operation'): any {
 		return (error: any): Observable<T> => {
-			console.error(`${operation} failed: ${error.message}`);
-			return of(result as T);
+			console.error(`${operation} failed:`, error);
+			// Re-throw the error so components can handle it properly
+			return throwError(() => error);
 		};
 	}
 
