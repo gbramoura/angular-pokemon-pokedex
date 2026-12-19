@@ -6,7 +6,7 @@ import {
 	OnInit,
 	ViewChild,
 } from '@angular/core';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatPaginator } from '@angular/material/paginator';
 import {
 	catchError,
 	debounceTime,
@@ -24,7 +24,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { PokemonCardComponent } from './pokemon-card/pokemon-card.component';
 import { FormsModule } from '@angular/forms';
-import { LoaderComponent } from '../../components/loader/loader.component';
 import { merge, Observable, of, Subject, Subscription } from 'rxjs';
 
 @Component({
@@ -40,7 +39,6 @@ import { merge, Observable, of, Subject, Subscription } from 'rxjs';
 		MatPaginatorModule,
 		FormsModule,
 		PokemonCardComponent,
-		LoaderComponent,
 	],
 })
 export class PokemonsComponent implements OnInit, OnDestroy, AfterViewInit {
@@ -53,8 +51,17 @@ export class PokemonsComponent implements OnInit, OnDestroy, AfterViewInit {
 	public filterStr = '';
 
 	private subscription = new Subscription();
+	private _paginator!: MatPaginator;
 
-	@ViewChild(MatPaginator, { static: true }) paginator!: MatPaginator;
+	@ViewChild(MatPaginator) set paginator(value: MatPaginator) {
+		if (value) {
+			this._paginator = value;
+			this.setupReactivePipeline();
+		}
+	}
+	get paginator(): MatPaginator {
+		return this._paginator;
+	}
 
 	public pageSize: number = 20;
 	public pageIndex: number = 0;
@@ -76,29 +83,31 @@ export class PokemonsComponent implements OnInit, OnDestroy, AfterViewInit {
 				}),
 			)
 			.subscribe((fullResults) => {
+				console.log(fullResults);
 				this.allPokemons = fullResults;
-				this.setupReactivePipeline();
+				this.isLoading = false;
 				this.cdr.detectChanges();
+				// setupReactivePipeline will be called when paginator is available via setter
 			});
 	}
 
-	fetchPokemonDataOnce(): Observable<any[]> {
+	private fetchPokemonDataOnce(): Observable<any[]> {
 		return this.http
 			.getPokemons(10000, 0)
 			.pipe(map((data) => (!data || !data.results ? [] : data.results)));
 	}
 
 	private setupReactivePipeline(): void {
-		if (!this.allPokemons) return;
+		if (!this.allPokemons || !this._paginator) return;
 
 		const filterChange$ = this.filterSubject.pipe(debounceTime(500));
 		const paginatorReset$ = merge(filterChange$).pipe(
 			tap(() => {
-				this.paginator.pageIndex = 0;
+				this._paginator.pageIndex = 0;
 			}),
 		);
 
-		const dataTrigger$ = merge(paginatorReset$, this.paginator.page).pipe(
+		const dataTrigger$ = merge(paginatorReset$, this._paginator.page).pipe(
 			startWith({}),
 			takeUntil(this.destroy$),
 		);
@@ -119,8 +128,8 @@ export class PokemonsComponent implements OnInit, OnDestroy, AfterViewInit {
 
 					return of(
 						filterRes.slice(
-							this.paginator.pageIndex * this.pageSize,
-							(this.paginator.pageIndex + 1) * this.pageSize,
+							this._paginator.pageIndex * this.pageSize,
+							(this._paginator.pageIndex + 1) * this.pageSize,
 						),
 					);
 				}),
@@ -150,15 +159,25 @@ export class PokemonsComponent implements OnInit, OnDestroy, AfterViewInit {
 		this.isLoading = true;
 	}
 
-	handlePageEvent(event: PageEvent): void {
-		this.length = event.length;
-		this.pageSize = event.pageSize;
-		this.pageIndex = event.pageIndex;
-	}
-
 	filterPokemon(search: string, pokemons: any[]): any[] {
 		return pokemons.filter((result: any) =>
 			String(result.name).toLowerCase().replace('-', ' ').includes(search.toLowerCase()),
 		);
+	}
+
+	public clearSearch(): void {
+		this.filterStr = '';
+		this.filterSubject.next();
+	}
+
+	public getPageRange(): string {
+		const start = this._paginator?.pageIndex
+			? this._paginator.pageIndex * this.pageSize + 1
+			: 1;
+		const end = Math.min(
+			(this._paginator?.pageIndex ? this._paginator.pageIndex + 1 : 1) * this.pageSize,
+			this.length,
+		);
+		return `${start} - ${end}`;
 	}
 }

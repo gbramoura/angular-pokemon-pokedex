@@ -2,177 +2,220 @@
 
 :root,
 :host {
-	@include mat.theme-overrides(
-		(
-			primary: #bf0703,
-			on-primary: #ffffff,
-			primary-container: #ffdad4,
-			on-primary-container: #410000,
-			inverse-primary: #ffb4a8,
-			primary-fixed: #ffdad4,
-			primary-fixed-dim: #ffb4a8,
-			on-primary-fixed: #410000,
-			on-primary-fixed-variant: #930000,
-			secondary: #5a5f61,
-			on-secondary: #ffffff,
-			secondary-container: #dee3e5,
-			on-secondary-container: #171c1e,
-			secondary-fixed: #dee3e5,
-			secondary-fixed-dim: #c2c7c9,
-			on-secondary-fixed: #171c1e,
-			on-secondary-fixed-variant: #424849,
-			tertiary: #5d5f5f,
-			on-tertiary: #ffffff,
-			tertiary-container: #e2e2e2,
-			on-tertiary-container: #1a1c1c,
-			tertiary-fixed: #e2e2e2,
-			tertiary-fixed-dim: #c6c6c7,
-			on-tertiary-fixed: #1a1c1c,
-			on-tertiary-fixed-variant: #454747,
-			background: #d3d3d3,
-			on-background: #1c1b1c,
-			surface: #d3d3d3,
-			surface-dim: #dcd9d9,
-			surface-bright: #d3d3d3,
-			surface-container-lowest: #ffffff,
-			surface-container-low: #ffffff,
-			surface-container: #e2e2e2,
-			surface-container-high: #ebe7e7,
-			surface-container-highest: #e5e2e1,
-			on-surface: #1c1b1c,
-			shadow: #000000,
-			scrim: #000000,
-			surface-tint: #5a5f61,
-			inverse-surface: #313030,
-			inverse-on-surface: #f3f0ef,
-			outline: #747879,
-			outline-variant: #c4c7c8,
-			neutral: #787777,
-			neutral10: #1c1b1c,
-			error: #ba1a1a,
-			error-container: #ffdad6,
-			on-error: #ffffff,
-			on-error-container: #410002,
-			surface-variant: #e0e3e4,
-			on-surface-variant: #434749,
-			neutral-variant: #747879,
-			neutral-variant20: #2d3132,
-			inverse-secondary: #c2c7c9,
-			inverse-tertiary: #c6c6c7,
-		)
-	);
+  @include mat.theme-overrides(
+    (
+      /* Primary - Deep red (Pokédex red) - Works well on white */
+      primary: #bf0703,
+      on-primary: #ffffff,
+      primary-container: #ffdad4,
+      on-primary-container: #410000,
+      inverse-primary: #ffb4a8,
+      primary-fixed: #ffdad4,
+      primary-fixed-dim: #ffb4a8,
+      on-primary-fixed: #410000,
+      on-primary-fixed-variant: #930000,
+
+      /* Secondary - Neutral gray */
+      secondary: #5a5f61,
+      on-secondary: #ffffff,
+      secondary-container: #e8eaec,
+      on-secondary-container: #171c1e,
+      secondary-fixed: #e8eaec,
+      secondary-fixed-dim: #cccfe1,
+      on-secondary-fixed: #171c1e,
+      on-secondary-fixed-variant: #424849,
+
+      /* Tertiary - Muted blue-gray */
+      tertiary: #4a6fa5,
+      on-tertiary: #ffffff,
+      tertiary-container: #d6e4f0,
+      on-tertiary-container: #001d3d,
+      tertiary-fixed: #d6e4f0,
+      tertiary-fixed-dim: #bacce6,
+      on-tertiary-fixed: #001d3d,
+      on-tertiary-fixed-variant: #33547a,
+
+      /* Light theme surfaces - White-based for clean look */
+      background: #fafafa,
+      on-background: #1c1b1c,
+      surface: #ffffff,
+      surface-dim: #f5f5f5,
+      surface-bright: #ffffff,
+      surface-container-lowest: #ffffff,
+      surface-container-low: #fafafa,
+      surface-container: #f5f5f5,
+      surface-container-high: #eeeeee,
+      surface-container-highest: #e8e8e8,
+      on-surface: #1c1b1c,
+      shadow: #000000,
+      scrim: #000000,
+      surface-tint: #bf0703,
+      inverse-surface: #313030,
+      inverse-on-surface: #f3f0ef,
+
+      /* Outline - Darker for better visibility on white */
+      outline: #757575,
+      outline-variant: #b0b0b0,
+      neutral: #787777,
+      neutral10: #1c1b1c,
+
+      /* Error */
+      error: #ba1a1a,
+      error-container: #ffdad6,
+      on-error: #ffffff,
+      on-error-container: #410002,
+
+      /* Surface variant for filled components */
+      surface-variant: #f0f0f0,
+      on-surface-variant: #444749,
+      neutral-variant: #747879,
+      neutral-variant20: #2d3132,
+      inverse-secondary: #c2c7c9,
+      inverse-tertiary: #c6c6c7,
+    )
+  );
 }
 
 /* Dark Theme */
 .dark {
-	@include mat.theme-overrides(
-		(
-			primary: #ffb4a8,
-			on-primary: #690000,
-			primary-container: #930000,
-			on-primary-container: #ffdad4,
-			inverse-primary: #bf0703,
-			primary-fixed: #ffdad4,
-			primary-fixed-dim: #ffb4a8,
-			on-primary-fixed: #410000,
-			on-primary-fixed-variant: #930000,
-			secondary: #c2c7c9,
-			on-secondary: #2c3133,
-			secondary-container: #424849,
-			on-secondary-container: #dee3e5,
-			secondary-fixed: #dee3e5,
-			secondary-fixed-dim: #c2c7c9,
-			on-secondary-fixed: #171c1e,
-			on-secondary-fixed-variant: #424849,
-			tertiary: #c6c6c7,
-			on-tertiary: #2f3131,
-			tertiary-container: #454747,
-			on-tertiary-container: #e2e2e2,
-			tertiary-fixed: #e2e2e2,
-			tertiary-fixed-dim: #c6c6c7,
-			on-tertiary-fixed: #1a1c1c,
-			on-tertiary-fixed-variant: #454747,
-			background: #131313,
-			on-background: #e5e2e1,
-			surface: #131313,
-			surface-dim: #131313,
-			surface-bright: #393939,
-			surface-container-lowest: #0e0e0e,
-			surface-container-low: #1c1b1c,
-			surface-container: #201f20,
-			surface-container-high: #2a2a2a,
-			surface-container-highest: #353535,
-			on-surface: #e5e2e1,
-			shadow: #000000,
-			scrim: #000000,
-			surface-tint: #c2c7c9,
-			inverse-surface: #e5e2e1,
-			inverse-on-surface: #313030,
-			outline: #8d9193,
-			outline-variant: #434749,
-			neutral: #787777,
-			neutral10: #1c1b1c,
-			error: #ffb4ab,
-			error-container: #93000a,
-			on-error: #690005,
-			on-error-container: #ffdad6,
-			surface-variant: #434749,
-			on-surface-variant: #c4c7c8,
-			neutral-variant: #747879,
-			neutral-variant20: #2d3132,
-			inverse-secondary: #5a5f61,
-			inverse-tertiary: #5d5f5f,
-		)
-	);
+  @include mat.theme-overrides(
+    (
+      primary: #ffb4a8,
+      on-primary: #690000,
+      primary-container: #930000,
+      on-primary-container: #ffdad4,
+      inverse-primary: #bf0703,
+      primary-fixed: #ffdad4,
+      primary-fixed-dim: #ffb4a8,
+      on-primary-fixed: #410000,
+      on-primary-fixed-variant: #930000,
+
+      secondary: #c2c7c9,
+      on-secondary: #2c3133,
+      secondary-container: #424849,
+      on-secondary-container: #dee3e5,
+      secondary-fixed: #dee3e5,
+      secondary-fixed-dim: #c2c7c9,
+      on-secondary-fixed: #171c1e,
+      on-secondary-fixed-variant: #424849,
+
+      tertiary: #9ec1f0,
+      on-tertiary: #001d3d,
+      tertiary-container: #33547a,
+      on-tertiary-container: #d6e4f0,
+      tertiary-fixed: #d6e4f0,
+      tertiary-fixed-dim: #bacce6,
+      on-tertiary-fixed: #001d3d,
+      on-tertiary-fixed-variant: #33547a,
+
+      background: #121212,
+      on-background: #e5e2e1,
+      surface: #121212,
+      surface-dim: #121212,
+      surface-bright: #1e1e1e,
+      surface-container-lowest: #0a0a0a,
+      surface-container-low: #1c1b1c,
+      surface-container: #1f1f1f,
+      surface-container-high: #2a2a2a,
+      surface-container-highest: #353535,
+      on-surface: #e5e2e1,
+      shadow: #000000,
+      scrim: #000000,
+      surface-tint: #ffb4a8,
+      inverse-surface: #e5e2e1,
+      inverse-on-surface: #313030,
+
+      outline: #8d9193,
+      outline-variant: #5a5a5a,
+      neutral: #787777,
+      neutral10: #1c1b1c,
+
+      error: #ffb4ab,
+      error-container: #93000a,
+      on-error: #690005,
+      on-error-container: #ffdad6,
+
+      surface-variant: #3a3a3a,
+      on-surface-variant: #c4c7c8,
+      neutral-variant: #747879,
+      neutral-variant20: #2d3132,
+      inverse-secondary: #5a5f61,
+      inverse-tertiary: #5d5f5f,
+    )
+  );
 }
 
 /* Typography */
 :root,
 :host {
-	/* core typography tokens are not generating css variables, hence below */
-	--mat-sys-brand-font-family: Roboto;
-	--mat-sys-plain-font-family: Roboto;
-	--mat-sys-bold-font-weight: 700;
-	--mat-sys-medium-font-weight: 500;
-	--mat-sys-regular-font-weight: 400;
+  --mat-sys-brand-font-family: Roboto;
+  --mat-sys-plain-font-family: Roboto;
+  --mat-sys-bold-font-weight: 700;
+  --mat-sys-medium-font-weight: 500;
+  --mat-sys-regular-font-weight: 400;
 
-	@include mat.theme-overrides(
-		(
-			brand-family: Roboto,
-			plain-family: Roboto,
-			bold-weight: 700,
-			medium-weight: 500,
-			regular-weight: 400,
-		)
-	);
-}
-
-/* Typography */
-:root,
-:host {
-	/* core typography tokens are not generating css variables, hence below */
-	--mat-sys-brand-font-family: Roboto;
-	--mat-sys-plain-font-family: Roboto;
-	--mat-sys-bold-font-weight: 700;
-	--mat-sys-medium-font-weight: 500;
-	--mat-sys-regular-font-weight: 400;
-
-	@include mat.theme-overrides(
-		(
-			brand-family: Roboto,
-			plain-family: Roboto,
-			bold-weight: 700,
-			medium-weight: 500,
-			regular-weight: 400,
-		)
-	);
+  @include mat.theme-overrides(
+    (
+      brand-family: Roboto,
+      plain-family: Roboto,
+      bold-weight: 700,
+      medium-weight: 500,
+      regular-weight: 400,
+    )
+  );
 }
 
 html,
 body {
-	height: 100%;
+  height: 100%;
 }
 body {
-	margin: 0;
-	font-family: Roboto, 'Helvetica Neue', sans-serif;
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background-color: var(--mat-sys-background);
+  color: var(--mat-sys-on-background);
+}
+
+/* Ensure white paginator works in both themes */
+mat-paginator,
+.mat-mdc-paginator {
+  /* Force white background regardless of theme */
+  background-color: #ffffff !important;
+  
+  /* Ensure text/icon colors work on white */
+  color: var(--mat-sys-on-surface, #1c1b1c);
+  
+  .mat-mdc-paginator-container {
+    background: transparent !important;
+  }
+  
+  .mat-mdc-paginator-page-size,
+  .mat-mdc-paginator-range-actions {
+    background: transparent !important;
+  }
+}
+
+/* Dropdown panels should use surface colors */
+.mat-mdc-select-panel {
+  background: var(--mat-sys-surface-container-low, #fafafa) !important;
+  
+  .mat-mdc-option {
+    color: var(--mat-sys-on-surface, #1c1b1c);
+    
+    &:hover,
+    &.mat-mdc-option-active {
+      background: var(--mat-sys-primary-container, #ffdad4) !important;
+      color: var(--mat-sys-on-primary-container, #410000) !important;
+    }
+  }
+}
+
+/* Form fields in paginator */
+.mat-mdc-paginator-page-size .mat-mdc-form-field-flex {
+  background: transparent !important;
+  border-color: var(--mat-sys-outline-variant, #b0b0b0) !important;
+  
+  &:hover {
+    border-color: var(--mat-sys-outline, #757575) !important;
+  }
 }
