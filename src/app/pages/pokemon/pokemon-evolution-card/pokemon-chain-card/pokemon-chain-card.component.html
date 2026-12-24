@@ -1,18 +1,21 @@
-<div *ngIf="pokemons" class="pokemon-chain-card">
-	<div class="pokemon-chain-card-link" (click)="goToPokemon()">
-		<div class="image">
-			<img src="{{ getImageSourceValue(pokemons) }}" alt="" />
-		</div>
-		<div class="description">
-			<span class="title">{{ pokemons.name | capitalizeAllText }}</span>
-			<div class="evolve-reason" *ngIf="pokemonEvolveReason; else basicForm">
-				<span>{{ getEvolveDescription() }}</span>
+@if (pokemons) {
+	<div class="pokemon-chain-card">
+		<div class="pokemon-chain-card-link" (click)="goToPokemon()">
+			<div class="image">
+				<img src="{{ getImageSourceValue(pokemons) }}" alt="" />
 			</div>
-			<ng-template #basicForm>
-				<div class="basic-form">
-					<span>Basic Form</span>
-				</div>
-			</ng-template>
+			<div class="description">
+				<span class="title">{{ pokemons.name | capitalizeAllText }}</span>
+				@if (pokemonEvolveReason) {
+					<div class="evolve-reason">
+						<span>{{ getEvolveDescription() }}</span>
+					</div>
+				} @else {
+					<div class="basic-form">
+						<span>Basic Form</span>
+					</div>
+				}
+			</div>
 		</div>
 	</div>
-</div>
+}

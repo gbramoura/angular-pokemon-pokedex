@@ -18,6 +18,11 @@
 
 			// Force styles on the form field container
 			::ng-deep {
+				.mat-mdc-form-field-infix {
+					margin: 0 0.5rem 0 0.5rem;
+					padding: auto;
+				}
+
 				// Target the outline appearance wrapper
 				.mat-mdc-form-field {
 					--field-height: 52px;
@@ -30,7 +35,7 @@
 						transition:
 							box-shadow 0.2s ease,
 							background 0.2s ease;
-						padding: 0; // Remove default padding
+						padding: 4px; // Add padding to wrapper
 					}
 
 					// Inner flex container
@@ -38,7 +43,7 @@
 						background: transparent !important;
 						border-radius: var(--field-radius);
 						min-height: var(--field-height);
-						padding: 0 24px !important; // Increase horizontal padding
+						padding: 8px 24px !important; // Add vertical and horizontal padding
 						border: none !important;
 						box-shadow: none !important;
 					}

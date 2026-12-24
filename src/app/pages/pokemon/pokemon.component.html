@@ -1,9 +1,22 @@
 <app-loader [isLoading]="isLoading"></app-loader>
 
 @if (errorMessage) {
-	<div class="error-container">
-		<p class="error-message">{{ errorMessage }}</p>
-		<button mat-raised-button color="primary" (click)="loadPokemonData()">Retry</button>
+	<div class="error-screen">
+		<mat-card class="error-container">
+			<img class="unkown" src="assets/unkown-image.png" />
+			<p class="error-title">This pokemon does not exist</p>
+			<p class="error-message"
+				>This pokemon does not exist, retry by clicking on the button bellow or go to the
+				home</p
+			>
+			<button
+				class="error-button"
+				matButton="filled"
+				color="primary"
+				(click)="retryLoadPokemonData()"
+				>Retry</button
+			>
+		</mat-card>
 	</div>
 }
 

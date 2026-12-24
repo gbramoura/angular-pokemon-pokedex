@@ -1,4 +1,4 @@
-<div *ngIf="pokemon && specie">
+@if (pokemon && specie) {
 	<mat-card class="details-container">
 		<h2>{{ pokemon.name | capitalizeAllText }}</h2>
 
@@ -24,4 +24,4 @@
 			</ul>
 		</div>
 	</mat-card>
-</div>
+}

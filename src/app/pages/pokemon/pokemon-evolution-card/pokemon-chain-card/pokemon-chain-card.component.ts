@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { switchMap, tap } from 'rxjs';
 import { HttpService } from '../../../../services';
@@ -9,8 +9,8 @@ import { CapitalizeAlTextPipe } from '../../../../pipes';
 	standalone: true,
 	selector: 'app-pokemon-chain-card',
 	templateUrl: './pokemon-chain-card.component.html',
-	styleUrls: [ './pokemon-chain-card.component.scss' ],
-	imports: [CommonModule, CapitalizeAlTextPipe]
+	styleUrls: ['./pokemon-chain-card.component.scss'],
+	imports: [CommonModule, CapitalizeAlTextPipe],
 })
 export class PokemonChainCardComponent implements OnInit {
 	@Input() pokemonSpeciesId: any;
@@ -19,7 +19,11 @@ export class PokemonChainCardComponent implements OnInit {
 	public pokemons: any;
 	public species: any;
 
-	constructor(private http: HttpService, private router: Router) {}
+	constructor(
+		private http: HttpService,
+		private router: Router,
+		private cdr: ChangeDetectorRef,
+	) {}
 
 	ngOnInit(): void {
 		this.prepareData();
@@ -31,7 +35,8 @@ export class PokemonChainCardComponent implements OnInit {
 			.pipe(
 				tap((pokemon) => (this.pokemons = pokemon)),
 				switchMap((_) => this.http.getPokemonSpecies(this.pokemonSpeciesId)),
-				tap((specie) => (this.species = specie))
+				tap((specie) => (this.species = specie)),
+				tap(() => this.cdr.detectChanges()),
 			)
 			.subscribe();
 	}

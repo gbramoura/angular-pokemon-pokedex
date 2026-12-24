@@ -1,25 +1,34 @@
 .container {
-  box-shadow: rgba(0, 0, 0, 0.35) 0px 2px 5px;
-  position: relative;
-  margin: auto;
-  padding: 0.5rem 1rem;
-  border-radius: 5px;
-  width: 1185px;
+	box-shadow: rgba(0, 0, 0, 0.35) 0px 2px 5px;
+	position: relative;
+	margin: auto;
+	padding: 0.5rem 1rem;
+	border-radius: 5px;
+	width: 1185px;
 
-  h2 {
-    margin-bottom: 5px;
-  }
+	h2 {
+		margin-top: 0.5rem;
+		margin-bottom: 5px;
+	}
+}
+
+.pokemon-form-cards {
+	display: flex;
+	width: 100%;
+	flex-wrap: wrap;
+	justify-content: space-around;
+	padding: 1rem;
 }
 
 .no-form-pokemon {
-  display: flex;
-  height: 60px;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1rem;
+	display: flex;
+	height: 60px;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 1rem;
 
-  .span {
-    font-size: 1rem;
-    color: gray;
-  }
+	.span {
+		font-size: 1rem;
+		color: gray;
+	}
 }

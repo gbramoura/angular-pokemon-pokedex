@@ -1,40 +1,39 @@
 .pokemon-image-form {
-  display: flex;
-  padding: 5px;
-  cursor: pointer;
-  border-radius: 5px;
+	display: flex;
+	padding: 5px;
+	cursor: pointer;
+	border-radius: 5px;
+	width: 100%;
 
-  .image {
-    display: flex;
-    align-items: center;
+	.image {
+		display: flex;
+		align-items: center;
 
-    img {
-      height: 80px;
-      width: 80px;
-      border: solid 2px #48a4e5;
-      border-radius: 10px;
-      box-shadow: rgba(0, 0, 0, 0.15) 0px 2px 4px;
-      background-color: #f7f7f7;
-      padding: 5px;
-    }
-  }
+		img {
+			height: 100px;
+			width: 100px;
+			border: solid 2px #48a4e5;
+			border-radius: 10px;
+			box-shadow: rgba(0, 0, 0, 0.15) 0px 2px 4px;
+			background-color: #f7f7f7;
+			padding: 10px;
+		}
+	}
 
-  .description {
-    display: flex;
-    flex-direction: column;
-    margin-left: 10px;
-    justify-content: center;
+	.description {
+		display: flex;
+		flex-direction: column;
+		margin-left: 10px;
+		justify-content: center;
 
-    .title {
-      font-size: 1.2rem;
-      font-weight: 400;
-    }
+		.title {
+			font-size: 1.2rem;
+			font-weight: 400;
+		}
 
-    .sub-title {
-      font-weight: 400;
-      font-size: 13;
-    }
-  }
+		.sub-title {
+			font-weight: 400;
+			font-size: 13;
+		}
+	}
 }
-
-

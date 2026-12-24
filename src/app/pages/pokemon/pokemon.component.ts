@@ -11,6 +11,9 @@ import {
 	zip,
 	catchError,
 	throwError,
+	forkJoin,
+	Subscription,
+	timeout,
 } from 'rxjs';
 import { PokemonTypeDamage } from '../../interfaces';
 import { HttpService } from '../../services';
@@ -23,6 +26,8 @@ import { PokemonImageCardComponent } from './pokemon-image-card/pokemon-image-ca
 import { PokemonStatisticsCardComponent } from './pokemon-statistics-card/pokemon-statistics-card.component';
 import { PokemonTypechartCardComponent } from './pokemon-typechart-card/pokemon-typechart-card.component';
 import { LoaderComponent } from '../../components/loader/loader.component';
+import { MatIcon } from '@angular/material/icon';
+import { MatCard } from '@angular/material/card';
 
 @Component({
 	standalone: true,
@@ -39,22 +44,12 @@ import { LoaderComponent } from '../../components/loader/loader.component';
 		LoaderComponent,
 		CommonModule,
 		MatButtonModule,
+		MatCard,
 	],
 })
 export class PokemonComponent implements OnInit {
 	public isLoading: boolean = false;
 	public errorMessage: string = '';
-
-	constructor(
-		private route: ActivatedRoute,
-		private httpService: HttpService,
-		private activeRoute: ActivatedRoute,
-		private cdr: ChangeDetectorRef,
-	) {}
-
-	ngOnInit(): void {
-		this.loadPokemonData();
-	}
 
 	public pokemonMainData: any = null;
 	public pokemonSpecieData: any = null;
@@ -62,69 +57,83 @@ export class PokemonComponent implements OnInit {
 	public pokemonEvolutionChainData: any = null;
 	public pokemonTypeChartData: any = null;
 
-	public loadPokemonData(): void {
-		this.isLoading = true;
-		this.errorMessage = '';
-		const pokemonId = this.getPokemonId();
+	constructor(
+		private route: ActivatedRoute,
+		private httpService: HttpService,
+		private cdr: ChangeDetectorRef,
+	) {}
 
-		if (!pokemonId) {
-			this.errorMessage = 'Invalid Pokemon ID';
-			this.isLoading = false;
-			return;
-		}
+	ngOnInit(): void {
+		this.fetchPokemonData();
+	}
 
-		this.httpService
-			.getPokemon(pokemonId)
+	public fetchPokemonData() {
+		this.route.paramMap
 			.pipe(
-				switchMap((pokemonMainData) => {
-					return zip([
-						of(pokemonMainData),
-						this.httpService.getPokemonSpecies(pokemonId),
-					]);
+				switchMap((paramMap) => {
+					const pokemonId = paramMap.get('pokemon');
+
+					if (!pokemonId) {
+						this.errorMessage = 'Invalid Pokemon ID';
+						this.isLoading = false;
+						return of(null);
+					}
+
+					return this.loadPokemonData(pokemonId);
 				}),
-				switchMap(([pokemonMainData, pokemonSpecieData]) => {
-					return zip([
-						of(pokemonMainData),
-						of(pokemonSpecieData),
-						this.httpService.getPokemonForm(pokemonId),
-						this.httpService.getPokemonEvolutionChain(
-							this.httpService.getID(pokemonSpecieData.evolution_chain.url),
-						),
-						this.getPokemonTypeChartData(pokemonMainData),
-					]);
+				switchMap((value) => {
+					this.pokemonMainData = value?.[0];
+					this.pokemonSpecieData = value?.[1];
+					this.pokemonFormData = value?.[2];
+					this.pokemonTypeChartData = value?.[3];
+					this.pokemonEvolutionChainData = value?.[4];
+
+					this.isLoading = false;
+					this.cdr.detectChanges();
+
+					return of();
 				}),
 				catchError((error) => {
-					console.error('Failed to load Pokemon data:', error);
 					this.errorMessage = 'Failed to load Pokemon data. Please try again.';
 					this.isLoading = false;
-
+					this.cdr.detectChanges();
 					return throwError(() => error);
 				}),
 			)
-			.subscribe({
-				next: ([
-					pokemonMainData,
-					pokemonSpecieData,
-					pokemonFormData,
-					pokemonEvolutionChainData,
-					pokemonTypeChartData,
-				]) => {
-					this.pokemonMainData = pokemonMainData;
-					this.pokemonSpecieData = pokemonSpecieData;
-					this.pokemonFormData = pokemonFormData;
-					this.pokemonEvolutionChainData = pokemonEvolutionChainData;
-					this.pokemonTypeChartData = pokemonTypeChartData;
+			.subscribe();
+	}
 
-					this.isLoading = false;
-					this.cdr.detectChanges();
-				},
-				error: (error) => {
-					console.error('Subscription error:', error);
-					this.errorMessage = 'Failed to load Pokemon data. Please try again.';
-					this.isLoading = false;
-					this.cdr.detectChanges();
-				},
-			});
+	public loadPokemonData(pokemonId: string) {
+		this.isLoading = true;
+		this.errorMessage = '';
+
+		return this.httpService.getPokemon(pokemonId).pipe(
+			timeout(2000),
+			switchMap((pokemonMainData) =>
+				forkJoin([
+					of(pokemonMainData),
+					this.httpService.getPokemonSpecies(pokemonId),
+					this.httpService.getPokemonForm(pokemonId),
+					this.getPokemonTypeChartData(pokemonMainData),
+				]),
+			),
+			switchMap(
+				([pokemonMainData, pokemonSpecieData, pokemonFormData, pokemonTypeChartData]) =>
+					forkJoin([
+						of(pokemonMainData),
+						of(pokemonSpecieData),
+						of(pokemonFormData),
+						of(pokemonTypeChartData),
+						this.httpService.getPokemonEvolutionChain(
+							this.httpService.getID(pokemonSpecieData.evolution_chain.url),
+						),
+					]),
+			),
+		);
+	}
+
+	public retryLoadPokemonData() {
+		this.fetchPokemonData();
 	}
 
 	public getPokemonTypeChartData(pokemonData: any): Observable<any> {
@@ -194,9 +203,5 @@ export class PokemonComponent implements OnInit {
 				);
 			}),
 		);
-	}
-
-	public getPokemonId(): string {
-		return String(this.route.snapshot.paramMap.get('pokemon')) || '';
 	}
 }

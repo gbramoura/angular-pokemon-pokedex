@@ -45,6 +45,9 @@ export class PokemonsComponent implements OnInit, OnDestroy, AfterViewInit {
 	isLoading: boolean = false;
 	pokemons: any[] = [];
 	allPokemons: any[] = [];
+	pokemonTypes: any[] = [];
+	filterType: string = '';
+	private pokemonTypeCache: Map<string, any[]> = new Map();
 
 	private destroy$ = new Subject<void>();
 	public filterSubject: Subject<void> = new Subject();
@@ -83,12 +86,24 @@ export class PokemonsComponent implements OnInit, OnDestroy, AfterViewInit {
 				}),
 			)
 			.subscribe((fullResults) => {
-				console.log(fullResults);
 				this.allPokemons = fullResults;
+				this.loadPokemonTypes();
 				this.isLoading = false;
 				this.cdr.detectChanges();
 				// setupReactivePipeline will be called when paginator is available via setter
 			});
+	}
+
+	private loadPokemonTypes(): void {
+		this.http.getTypes().subscribe({
+			next: (data: any) => {
+				this.pokemonTypes = data?.results ?? [];
+				this.cdr.detectChanges();
+			},
+			error: (err) => {
+				this.pokemonTypes = [];
+			},
+		});
 	}
 
 	private fetchPokemonDataOnce(): Observable<any[]> {
@@ -115,22 +130,27 @@ export class PokemonsComponent implements OnInit, OnDestroy, AfterViewInit {
 		const mainSubscription$ = dataTrigger$
 			.pipe(
 				switchMap(() => {
-					let results = this.allPokemons;
+					// Define a lista base: pokemons filtrados por tipo (se houver) ou todos
+					const baseResults$: Observable<any[]> = this.filterType
+						? this.getPokemonsByType(this.filterType)
+						: of(this.allPokemons);
 
-					if (!results || results.length === 0) {
-						this.length = 0;
-						return of([]);
-					}
+					return baseResults$.pipe(
+						map((results) => {
+							if (!results || results.length === 0) {
+								this.length = 0;
+								return [];
+							}
 
-					const filterRes = this.filterPokemon(this.filterStr, results);
+							const filterRes = this.filterPokemon(this.filterStr, results);
 
-					this.length = filterRes.length;
+							this.length = filterRes.length;
 
-					return of(
-						filterRes.slice(
-							this._paginator.pageIndex * this.pageSize,
-							(this._paginator.pageIndex + 1) * this.pageSize,
-						),
+							return filterRes.slice(
+								this._paginator.pageIndex * this.pageSize,
+								(this._paginator.pageIndex + 1) * this.pageSize,
+							);
+						}),
 					);
 				}),
 			)
@@ -147,6 +167,26 @@ export class PokemonsComponent implements OnInit, OnDestroy, AfterViewInit {
 			});
 
 		this.subscription = mainSubscription$;
+	}
+
+	private getPokemonsByType(type: string): Observable<any[]> {
+		if (this.pokemonTypeCache.has(type)) {
+			return of(this.pokemonTypeCache.get(type)!);
+		}
+
+		return this.http.getPokemonTypes(type).pipe(
+			map((data: any) => {
+				const pokemons =
+					data?.pokemon?.map((entry: any) => ({
+						name: entry.pokemon.name,
+					})) ?? [];
+				this.pokemonTypeCache.set(type, pokemons);
+				return pokemons;
+			}),
+			catchError((error) => {
+				return of([]);
+			}),
+		);
 	}
 
 	ngOnDestroy(): void {

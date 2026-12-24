@@ -1,4 +1,4 @@
-<div *ngIf="pokemon">
+@if (pokemon) {
 	<mat-card class="statistics-container">
 		<h2>Base Stats</h2>
 
@@ -16,7 +16,7 @@
 								<div
 									class="data"
 									[ngStyle]="{
-										width: 'calc(100% * ' + stat.base_stats + '/255)'
+										width: 'calc(100% * ' + stat.base_stats + '/255)',
 									}"
 								></div>
 							</div>
@@ -35,4 +35,4 @@
 			</table>
 		</div>
 	</mat-card>
-</div>
+}
