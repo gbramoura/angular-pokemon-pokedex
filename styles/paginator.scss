@@ -453,3 +453,12 @@ mat-paginator,
 		transform: rotate(360deg);
 	}
 }
+
+
+.mat-mdc-icon-button:hover > .mat-mdc-button-persistent-ripple::before {
+	opacity: 0 !important;
+}
+
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
+	opacity: 0 !important;
+}

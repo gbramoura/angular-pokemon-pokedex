@@ -1,221 +1,225 @@
 @use '@angular/material' as mat;
 
+/* Light Theme */
 :root,
 :host {
-  @include mat.theme-overrides(
-    (
-      /* Primary - Deep red (Pokédex red) - Works well on white */
-      primary: #bf0703,
-      on-primary: #ffffff,
-      primary-container: #ffdad4,
-      on-primary-container: #410000,
-      inverse-primary: #ffb4a8,
-      primary-fixed: #ffdad4,
-      primary-fixed-dim: #ffb4a8,
-      on-primary-fixed: #410000,
-      on-primary-fixed-variant: #930000,
+	@include mat.theme-overrides(
+		(
+			/* Primary - Azul claro */
+			primary: #48a4e5,
+			on-primary: #000000,
+			primary-container: #c9eefd,
+			on-primary-container: #003c5d,
+			inverse-primary: #48a4e5,
+			primary-fixed: #c9eefd,
+			primary-fixed-dim: #a8e3fc,
+			on-primary-fixed: #003c5d,
+			on-primary-fixed-variant: #0071a8,
 
-      /* Secondary - Neutral gray */
-      secondary: #5a5f61,
-      on-secondary: #ffffff,
-      secondary-container: #e8eaec,
-      on-secondary-container: #171c1e,
-      secondary-fixed: #e8eaec,
-      secondary-fixed-dim: #cccfe1,
-      on-secondary-fixed: #171c1e,
-      on-secondary-fixed-variant: #424849,
+			/* Secondary - Cinza azulado claro */
+			secondary: #accae7,
+			on-secondary: #000000,
+			secondary-container: #dfe9f1,
+			on-secondary-container: #1a2024,
+			secondary-fixed: #dfe9f1,
+			secondary-fixed-dim: #cdd9e1,
+			on-secondary-fixed: #1a2024,
+			on-secondary-fixed-variant: #5a6266,
 
-      /* Tertiary - Muted blue-gray */
-      tertiary: #4a6fa5,
-      on-tertiary: #ffffff,
-      tertiary-container: #d6e4f0,
-      on-tertiary-container: #001d3d,
-      tertiary-fixed: #d6e4f0,
-      tertiary-fixed-dim: #bacce6,
-      on-tertiary-fixed: #001d3d,
-      on-tertiary-fixed-variant: #33547a,
+			/* Tertiary - Branco */
+			tertiary: #ffffff,
+			on-tertiary: #000000,
+			tertiary-container: #f0f0f0,
+			on-tertiary-container: #1a1a1a,
+			tertiary-fixed: #ffffff,
+			tertiary-fixed-dim: #e6e6e6,
+			on-tertiary-fixed: #000000,
+			on-tertiary-fixed-variant: #4d4d4d,
 
-      /* Light theme surfaces - White-based for clean look */
-      background: #fafafa,
-      on-background: #1c1b1c,
-      surface: #ffffff,
-      surface-dim: #f5f5f5,
-      surface-bright: #ffffff,
-      surface-container-lowest: #ffffff,
-      surface-container-low: #fafafa,
-      surface-container: #f5f5f5,
-      surface-container-high: #eeeeee,
-      surface-container-highest: #e8e8e8,
-      on-surface: #1c1b1c,
-      shadow: #000000,
-      scrim: #000000,
-      surface-tint: #bf0703,
-      inverse-surface: #313030,
-      inverse-on-surface: #f3f0ef,
+			/* Light theme surfaces - White-based for clean look */
+			background: #fafafa,
+			on-background: #1c1b1c,
+			surface: #ffffff,
+			surface-dim: #f5f5f5,
+			surface-bright: #ffffff,
+			surface-container-lowest: #ffffff,
+			surface-container-low: #fafafa,
+			surface-container: #f5f5f5,
+			surface-container-high: #eeeeee,
+			surface-container-highest: #e8e8e8,
+			on-surface: #1c1b1c,
+			shadow: #000000,
+			scrim: #000000,
+			surface-tint: #48a4e5,
+			inverse-surface: #313030,
+			inverse-on-surface: #f3f0ef,
 
-      /* Outline - Darker for better visibility on white */
-      outline: #757575,
-      outline-variant: #b0b0b0,
-      neutral: #787777,
-      neutral10: #1c1b1c,
+			/* Outline */
+			outline: #757575,
+			outline-variant: #b0b0b0,
+			neutral: #73777c,
+			neutral10: #1c1b1c,
 
-      /* Error */
-      error: #ba1a1a,
-      error-container: #ffdad6,
-      on-error: #ffffff,
-      on-error-container: #410002,
+			/* Error - Vermelho claro / rosa */
+			error: #ffb4ab,
+			error-container: #ffe3df,
+			on-error: #000000,
+			on-error-container: #4d0000,
 
-      /* Surface variant for filled components */
-      surface-variant: #f0f0f0,
-      on-surface-variant: #444749,
-      neutral-variant: #747879,
-      neutral-variant20: #2d3132,
-      inverse-secondary: #c2c7c9,
-      inverse-tertiary: #c6c6c7,
-    )
-  );
+			/* Surface variant for filled components */
+			surface-variant: #f0f0f0,
+			on-surface-variant: #444749,
+			neutral-variant: #747879,
+			neutral-variant20: #2d3132,
+			inverse-secondary: #c2c7c9,
+			inverse-tertiary: #c6c6c7,
+		)
+	);
 }
 
 /* Dark Theme */
 .dark {
-  @include mat.theme-overrides(
-    (
-      primary: #ffb4a8,
-      on-primary: #690000,
-      primary-container: #930000,
-      on-primary-container: #ffdad4,
-      inverse-primary: #bf0703,
-      primary-fixed: #ffdad4,
-      primary-fixed-dim: #ffb4a8,
-      on-primary-fixed: #410000,
-      on-primary-fixed-variant: #930000,
+	@include mat.theme-overrides(
+		(
+			/* Primary - Azul claro adaptado para dark */
+			primary: #a8e3fc,
+			on-primary: #001c2e,
+			primary-container: #005f8d,
+			on-primary-container: #c9eefd,
+			inverse-primary: #48a4e5,
+			primary-fixed: #c9eefd,
+			primary-fixed-dim: #a8e3fc,
+			on-primary-fixed: #001c2e,
+			on-primary-fixed-variant: #0071a8,
 
-      secondary: #c2c7c9,
-      on-secondary: #2c3133,
-      secondary-container: #424849,
-      on-secondary-container: #dee3e5,
-      secondary-fixed: #dee3e5,
-      secondary-fixed-dim: #c2c7c9,
-      on-secondary-fixed: #171c1e,
-      on-secondary-fixed-variant: #424849,
+			/* Secondary - Cinza azulado claro adaptado para dark */
+			secondary: #cdd9e1,
+			on-secondary: #101518,
+			secondary-container: #5a6266,
+			on-secondary-container: #dfe9f1,
+			secondary-fixed: #dfe9f1,
+			secondary-fixed-dim: #cdd9e1,
+			on-secondary-fixed: #101518,
+			on-secondary-fixed-variant: #5a6266,
 
-      tertiary: #9ec1f0,
-      on-tertiary: #001d3d,
-      tertiary-container: #33547a,
-      on-tertiary-container: #d6e4f0,
-      tertiary-fixed: #d6e4f0,
-      tertiary-fixed-dim: #bacce6,
-      on-tertiary-fixed: #001d3d,
-      on-tertiary-fixed-variant: #33547a,
+			/* Tertiary - Branco adaptado para dark */
+			tertiary: #e6e6e6,
+			on-tertiary: #1a1a1a,
+			tertiary-container: #3a3a3a,
+			on-tertiary-container: #f0f0f0,
+			tertiary-fixed: #f0f0f0,
+			tertiary-fixed-dim: #e6e6e6,
+			on-tertiary-fixed: #1a1a1a,
+			on-tertiary-fixed-variant: #4d4d4d,
 
-      background: #121212,
-      on-background: #e5e2e1,
-      surface: #121212,
-      surface-dim: #121212,
-      surface-bright: #1e1e1e,
-      surface-container-lowest: #0a0a0a,
-      surface-container-low: #1c1b1c,
-      surface-container: #1f1f1f,
-      surface-container-high: #2a2a2a,
-      surface-container-highest: #353535,
-      on-surface: #e5e2e1,
-      shadow: #000000,
-      scrim: #000000,
-      surface-tint: #ffb4a8,
-      inverse-surface: #e5e2e1,
-      inverse-on-surface: #313030,
+			background: #121212,
+			on-background: #e5e2e1,
+			surface: #121212,
+			surface-dim: #121212,
+			surface-bright: #1e1e1e,
+			surface-container-lowest: #0a0a0a,
+			surface-container-low: #1c1b1c,
+			surface-container: #1f1f1f,
+			surface-container-high: #2a2a2a,
+			surface-container-highest: #353535,
+			on-surface: #e5e2e1,
+			shadow: #000000,
+			scrim: #000000,
+			surface-tint: #a8e3fc,
+			inverse-surface: #e5e2e1,
+			inverse-on-surface: #313030,
 
-      outline: #8d9193,
-      outline-variant: #5a5a5a,
-      neutral: #787777,
-      neutral10: #1c1b1c,
+			outline: #8d9193,
+			outline-variant: #5a5a5a,
+			neutral: #73777c,
+			neutral10: #1c1b1c,
 
-      error: #ffb4ab,
-      error-container: #93000a,
-      on-error: #690005,
-      on-error-container: #ffdad6,
+			error: #ffb4ab,
+			error-container: #4d0000,
+			on-error: #ffe3df,
+			on-error-container: #ffb4ab,
 
-      surface-variant: #3a3a3a,
-      on-surface-variant: #c4c7c8,
-      neutral-variant: #747879,
-      neutral-variant20: #2d3132,
-      inverse-secondary: #5a5f61,
-      inverse-tertiary: #5d5f5f,
-    )
-  );
+			surface-variant: #3a3a3a,
+			on-surface-variant: #c4c7c8,
+			neutral-variant: #747879,
+			neutral-variant20: #2d3132,
+			inverse-secondary: #5a5f61,
+			inverse-tertiary: #5d5f5f,
+		)
+	);
 }
 
 /* Typography */
 :root,
 :host {
-  --mat-sys-brand-font-family: Roboto;
-  --mat-sys-plain-font-family: Roboto;
-  --mat-sys-bold-font-weight: 700;
-  --mat-sys-medium-font-weight: 500;
-  --mat-sys-regular-font-weight: 400;
+	--mat-sys-brand-font-family: Roboto;
+	--mat-sys-plain-font-family: Roboto;
+	--mat-sys-bold-font-weight: 700;
+	--mat-sys-medium-font-weight: 500;
+	--mat-sys-regular-font-weight: 400;
 
-  @include mat.theme-overrides(
-    (
-      brand-family: Roboto,
-      plain-family: Roboto,
-      bold-weight: 700,
-      medium-weight: 500,
-      regular-weight: 400,
-    )
-  );
+	@include mat.theme-overrides(
+		(
+			brand-family: Roboto,
+			plain-family: Roboto,
+			bold-weight: 700,
+			medium-weight: 500,
+			regular-weight: 400,
+		)
+	);
 }
 
 html,
 body {
-  height: 100%;
+	height: 100%;
 }
 body {
-  margin: 0;
-  font-family: Roboto, 'Helvetica Neue', sans-serif;
-  background-color: var(--mat-sys-background);
-  color: var(--mat-sys-on-background);
+	margin: 0;
+	font-family: Roboto, 'Helvetica Neue', sans-serif;
+	background-color: var(--mat-sys-background);
+	color: var(--mat-sys-on-background);
 }
 
 /* Ensure white paginator works in both themes */
 mat-paginator,
 .mat-mdc-paginator {
-  /* Force white background regardless of theme */
-  background-color: #ffffff !important;
-  
-  /* Ensure text/icon colors work on white */
-  color: var(--mat-sys-on-surface, #1c1b1c);
-  
-  .mat-mdc-paginator-container {
-    background: transparent !important;
-  }
-  
-  .mat-mdc-paginator-page-size,
-  .mat-mdc-paginator-range-actions {
-    background: transparent !important;
-  }
+	/* Force white background regardless of theme */
+	background-color: #ffffff !important;
+
+	/* Ensure text/icon colors work on white */
+	color: var(--mat-sys-on-surface, #1c1b1c);
+
+	.mat-mdc-paginator-container {
+		background: transparent !important;
+	}
+
+	.mat-mdc-paginator-page-size,
+	.mat-mdc-paginator-range-actions {
+		background: transparent !important;
+	}
 }
 
 /* Dropdown panels should use surface colors */
 .mat-mdc-select-panel {
-  background: var(--mat-sys-surface-container-low, #fafafa) !important;
-  
-  .mat-mdc-option {
-    color: var(--mat-sys-on-surface, #1c1b1c);
-    
-    &:hover,
-    &.mat-mdc-option-active {
-      background: var(--mat-sys-primary-container, #ffdad4) !important;
-      color: var(--mat-sys-on-primary-container, #410000) !important;
-    }
-  }
+	background: var(--mat-sys-surface-container-low, #fafafa) !important;
+
+	.mat-mdc-option {
+		color: var(--mat-sys-on-surface, #1c1b1c);
+
+		&:hover,
+		&.mat-mdc-option-active {
+			background: var(--mat-sys-primary-container, #c9eefd) !important;
+			color: var(--mat-sys-on-primary-container, #003c5d) !important;
+		}
+	}
 }
 
 /* Form fields in paginator */
 .mat-mdc-paginator-page-size .mat-mdc-form-field-flex {
-  background: transparent !important;
-  border-color: var(--mat-sys-outline-variant, #b0b0b0) !important;
-  
-  &:hover {
-    border-color: var(--mat-sys-outline, #757575) !important;
-  }
+	background: transparent !important;
+	border-color: var(--mat-sys-outline-variant, #b0b0b0) !important;
+
+	&:hover {
+		border-color: var(--mat-sys-outline, #757575) !important;
+	}
 }
